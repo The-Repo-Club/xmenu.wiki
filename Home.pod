@@ -1,0 +1,608 @@
+<!-- Creator     : groff version 1.22.4 -->
+<!-- CreationDate: Sun Jan 30 16:30:03 2022 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>XMENU</title>
+
+</head>
+<body>
+
+<h1 align="center">XMENU</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#USAGE">USAGE</a><br>
+<a href="#RESOURCES">RESOURCES</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">xmenu &minus;
+menu utility for X</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>xmenu</b>
+[<b>&minus;irw</b>] [<b>-p</b> <i>position</i>]
+[<i>title</i>]</p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>xmenu</b> is
+a menu for X, it reads a list of newline-separated items
+from stdin, shows a menu for the user to select one of the
+items, and outputs the item selected to stdout.</p>
+
+<p style="margin-left:11%; margin-top: 1em">The options are
+as follows:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="3%">
+
+
+<p><b>-i</b></p></td>
+<td width="8%"></td>
+<td width="78%">
+
+
+<p>Disable icons. This makes xmenu loading faster when not
+using icons.</p></td></tr>
+</table>
+
+<p style="margin-left:11%;"><b>-p</b> <i>position</i></p>
+
+<p style="margin-left:22%;">Set the position to spawn
+xmenu. Without this option, xmenu spawns next to the cursor.
+<i>position</i> is a string of the form
+<b>INTxINT[:MONITOR]</b>, where the first INT is the x
+position and the second INT is the y position. The monitor
+part between brackets is optional. <b>MONITOR</b> can be a
+number from 0 to the number of monitors minus 1; or it can
+be a string like <b>current</b> or <b>cursor</b>. If
+present, the monitor specifies that the position is relative
+to the upper left corner of that monitor. If <b>monitor</b>
+is <b>current</b> or <b>cursor</b>, the monitor to be used
+is that where the cursor is in. For example, <b>-p
+0x0:cursor</b> specifies that <b>xmenu</b> must spawn at the
+position 0x0 of the monitor where the cursor is in. And
+<b>-p 100x500:0</b> specifies that <b>xmenu</b> must spawn
+at the position 100x500 of the monitor 0.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="3%">
+
+
+<p><b>-r</b></p></td>
+<td width="8%"></td>
+<td width="78%">
+
+
+<p>If this option is set, the right mouse button is
+disabled; so pressing it will not trigger any menu item.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="3%">
+
+
+<p><b>-w</b></p></td>
+<td width="8%"></td>
+<td width="78%">
+
+
+<p>Asks the window manager to draw a border around the
+menus. This option may be buggy in some window managers,
+specially tiled ones that do not respect window hints.</p></td></tr>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em">Each item read
+from stdin has the following format:</p>
+
+<p style="margin-left:22%; margin-top: 1em">ITEM := [TABS]
+[[IMAGE TABS] LABEL [TABS OUTPUT]] NEWLINE</p>
+
+<p style="margin-left:11%; margin-top: 1em">That means that
+each item is composed by tabs, followed by an optional image
+specification, followed by tabs followed by a label,
+followed by more tabs, followed by an output, and ended by a
+newline. Brackets group optional elements.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The initial
+tabs indicate the menu hierarchy: items indented with a tab
+is shown in a submenu of the preceding item not indented. An
+item without initial tabs is a top-level item.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The image is a
+string of the form &quot;IMG:/path/to/image.png&quot;. It
+specifies a image to be shown as icon at the left of the
+entry.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The label is
+the string that will be shown as a item in the menu. An item
+without label is considered a separator and is drawn as a
+thin line in the menu separating the item above from the
+item below.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The output is
+the string that will be output after selecting the item. If
+an item does not have an output, its label is used as its
+output.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The newline
+terminates the item specification.</p>
+
+<p style="margin-left:11%; margin-top: 1em">If the argument
+<i>title</i> is given, the title of the menu window is set
+to it.</p>
+
+<h2>USAGE
+<a name="USAGE"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>xmenu</b> is
+controlled by the mouse, but can also be controlled by the
+keyboard. Items can be selected using the arrow keys, Tab
+(with and without Shift), Home, End, Enter and Esc, and 1-9
+keys. Items can also be selected by typing the first several
+characters in it.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em"><b>Home</b></p></td>
+<td width="5%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em">Select the first item in the
+menu.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>End</b></p></td>
+<td width="5%"></td>
+<td width="78%">
+
+
+<p>Select the last item in the menu.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>Down</b></p></td>
+<td width="5%"></td>
+<td width="78%">
+
+
+<p>Cycle through the items in the regular direction.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>Tab</b></p></td>
+<td width="5%"></td>
+<td width="78%">
+
+
+<p>Cycle through the items in the regular direction. When
+the type&minus;to&minus;select feature is active, cycle
+through matching items instead.</p></td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>Up</b></p></td>
+<td width="5%"></td>
+<td width="78%">
+
+
+<p>Cycle through the items in the reverse direction.</p></td></tr>
+</table>
+
+<p style="margin-left:11%;"><b>Shift-Tab</b></p>
+
+<p style="margin-left:22%;">Cycle through the items in the
+reverse direction. When the type&minus;to&minus;select
+feature is active, cycle through matching items instead.</p>
+
+<p style="margin-left:11%;"><b>Right</b>, <b>Enter</b></p>
+
+<p style="margin-left:22%;">Select the highlighted
+item.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>Left</b></p></td>
+<td width="5%"></td>
+<td width="53%">
+
+
+<p>Go to the menu above.</p></td>
+<td width="25%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="6%">
+
+
+<p><b>Esc</b></p></td>
+<td width="5%"></td>
+<td width="53%">
+
+
+<p>Go to the menu above or exit xmenu.</p></td>
+<td width="25%">
+</td></tr>
+</table>
+
+<p style="margin-left:11%; margin-top: 1em"><b>xmenu</b>
+features the type&minus;to&minus;select selecting style,
+where typing a string will select the first item matching
+it.</p>
+
+<p style="margin-left:11%; margin-top: 1em">Additional key
+bindings can be set at compile time by changing the
+<b>config.h</b> file.</p>
+
+<h2>RESOURCES
+<a name="RESOURCES"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em"><b>xmenu</b>
+understands the following X resources. <b><br>
+xmenu.font</b></p>
+
+<p style="margin-left:22%;">The font in which the labels
+should be drawn. Multiple fonts can be added as fallback
+fonts; they must be separated by a comma.</p>
+
+<p style="margin-left:11%;"><b>xmenu.background</b></p>
+
+<p style="margin-left:22%;">The background color of
+non-selected items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.foreground</b></p>
+
+<p style="margin-left:22%;">The color of the label text of
+non-selected items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.selbackground</b></p>
+
+<p style="margin-left:22%;">The background color of
+selected items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.selforeground</b></p>
+
+<p style="margin-left:22%;">The color of the label text of
+selected items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.border</b></p>
+
+<p style="margin-left:22%;">The color of the border around
+the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.separator</b></p>
+
+<p style="margin-left:22%;">The color of the separator
+between items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.gap</b></p>
+
+<p style="margin-left:22%;">The gap, in pixels, between the
+menus.</p>
+
+<p style="margin-left:11%;"><b>xmenu.width</b></p>
+
+<p style="margin-left:22%;">The minimum width, in pixels,
+of the items in the menu.</p>
+
+<p style="margin-left:11%;"><b>xmenu.height</b></p>
+
+<p style="margin-left:22%;">The size in pixels of the
+height of a single menu item.</p>
+
+<p style="margin-left:11%;"><b>xmenu.borderWidth</b></p>
+
+<p style="margin-left:22%;">The size in pixels of the
+border around the menu.</p>
+
+
+<p style="margin-left:11%;"><b>xmenu.separatorWidth</b></p>
+
+<p style="margin-left:22%;">The size in pixels of the item
+separator.</p>
+
+<p style="margin-left:11%;"><b>xmenu.alignment</b></p>
+
+<p style="margin-left:22%;">If set to
+<b>&quot;left&quot;</b>, <b>&quot;center&quot;</b>, or
+<b>&quot;right&quot;</b>, text is aligned to the left,
+center, or right of the menu, respectively. By default, text
+is aligned to the left.</p>
+
+<h2>EXAMPLES
+<a name="EXAMPLES"></a>
+</h2>
+
+
+<p style="margin-left:11%; margin-top: 1em">The following
+script illustrates the use of <b>xmenu</b>. The output is
+redirected to <i>sh</i>(1), creating a command to be run by
+the shell.</p>
+
+<p style="margin-left:22%; margin-top: 1em">#!/bin/sh</p>
+
+<p style="margin-left:22%; margin-top: 1em">xmenu
+&lt;&lt;EOF | sh &amp; <br>
+Applications</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+</td>
+<td width="8%">
+
+
+<p>IMG:./web.png</p></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%">
+
+
+<p>Web Browser</p></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>firefox</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+</td>
+<td width="8%">
+
+
+<p>IMG:./gimp.png</p></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%">
+
+
+<p>Image editor</p></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>gimp</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+
+
+<p>Terminal (xterm)</p></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>xterm</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+
+
+<p>Terminal (urxvt)</p></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>urxvt</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+
+
+<p>Terminal (st)</p></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>st</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+
+
+<p>Shutdown</p></td>
+<td width="8%"></td>
+<td width="7%">
+</td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>poweroff</p></td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%">
+
+
+<p>Reboot</p></td>
+<td width="8%"></td>
+<td width="7%">
+</td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="8%">
+</td>
+<td width="38%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="-14%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="7%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="8%"></td>
+<td width="38%">
+
+
+<p>reboot</p></td></tr>
+</table>
+
+<p style="margin-left:22%;">EOF</p>
+
+<p style="margin-left:11%; margin-top: 1em">For example, by
+selecting &ldquo;Applications&rdquo;, a new menu will
+appear. Selecting &ldquo;Web Browser&rdquo; in the new menu
+opens firefox.</p>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+
+<p style="margin-left:11%; margin-top: 1em"><i>dmenu</i>(1),
+<i>9menu</i>(1), <i>thingmenu</i>(1)</p>
+<hr>
+</body>
+</html>
